@@ -1,0 +1,23 @@
+schemaVersion: "1"
+kind: agent
+name: pi
+
+agent:
+  image: "docker/sandbox-templates:shell"
+  entrypoint:
+    run: [pi]
+
+network:
+  allowedDomains:
+    - "registry.npmjs.org"
+    - "host.docker.internal:8001"
+    - "localhost:8001"
+    - "host.docker.internal:1234" # lm-studio
+    - "localhost:1234"
+    - "host.docker.internal:1235" # splash-m1
+    - "localhost:1235"
+
+commands:
+  install:
+    - command: "apt-get update && apt-get install -y vim-tiny" # at least an editor
+    - command: "npm install -g --ignore-scripts @earendil-works/pi-coding-agent"

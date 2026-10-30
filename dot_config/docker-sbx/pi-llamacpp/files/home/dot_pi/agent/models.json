@@ -1,0 +1,88 @@
+{
+    "providers": {
+        "lm-studio": {
+            "baseUrl": "http://host.docker.internal:1234/v1",
+            "api": "openai-responses",
+            "apiKey": "local-llama",
+            "models": [
+                {
+                    "id": "qwen/qwen3.8-27b",
+                    "name": "qwen/qwen3.8-27b",
+                    "input": ["text"],
+                    "reasoning": true,
+                    "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": "medium",
+                        "high": null,
+                        "xhigh": "xhigh",
+                        "max": null
+                    }
+                },
+                {
+                    "id": "google/gemma-4-31b-qat",
+                    "name": "google/gemma-4-31b-qat",
+                    "input": ["text"],
+                    "reasoning": true,
+                    "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": "medium",
+                        "high": null,
+                        "xhigh": "xhigh",
+                        "max": null
+                    }
+                }
+            ]
+        },
+        "splash-m1" : {
+            "baseUrl": "http://host.docker.internal:1235/v1",
+            "api": "openai-completions",
+            "apiKey": "local-llama",
+            "models": [
+                {
+                    "id": "lmstudio-community/Qwen3.8-27B-MLX-4bit",
+                    "name": "mlx/qwen3.8-27b-4bit",
+                    "input": ["text"],
+                    "reasoning": true,
+                    "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": "medium",
+                        "high": null,
+                        "xhigh": "xhigh",
+                        "max": null
+                    },
+                    "thinkingBudgets": {
+                        "low": 4096,
+                        "medium": 10240,
+                        "xhigh": 32768
+                    }
+                },
+                {
+                    "id": "ukisai/Swift-1.5-5bit-MLX",
+                    "name": "swift/qwen3.8-27b-5bit",
+                    "input": ["text"],
+                    "reasoning": true,
+                    "thinkingLevelMap": {
+                        "off": null,
+                        "minimal": null,
+                        "low": "low",
+                        "medium": "medium",
+                        "high": null,
+                        "xhigh": "xhigh",
+                        "max": null
+                    },
+                    "thinkingBudgets": {
+                        "low": 4096,
+                        "medium": 10240,
+                        "xhigh": 32768
+                    }
+                }
+            ]
+        }
+    }
+}
