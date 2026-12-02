@@ -33,8 +33,15 @@ return {
       vim.keymap.set('n', "[h", ':Gitsigns nav_hunk prev --target=all<CR>')
       vim.keymap.set('n', "]H", ':Gitsigns nav_hunk next --target=unstaged<CR>')
       vim.keymap.set('n', "[H", ':Gitsigns nav_hunk prev --target=unstaged<CR>')
-      vim.keymap.set('n', "<leader>hs", ':Gitsigns stage_hunk<CR>')
-      vim.keymap.set('n', "<leader>hr", ':Gitsigns reset_hunk<CR>')
+      vim.keymap.set({'n', 'v'}, "<leader>hs", ':Gitsigns stage_hunk<CR>')
+      vim.keymap.set({'n', 'v'}, "<leader>hr", ':Gitsigns reset_hunk<CR>')
+      vim.keymap.set('n', "<leader>hS", ':Gitsigns stage_buffer<CR>',
+        {desc = 'Stage entire buffer', })
+      vim.keymap.set('n', '<leader>hR', function()
+        if vim.fn.confirm('Reset entire buffer?', '&Yes\n&No', 2) == 1 then
+          vim.cmd('Gitsigns reset_buffer')
+        end
+      end, { desc = 'Reset buffer' })
     end
   },
   {
