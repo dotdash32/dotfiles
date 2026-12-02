@@ -37,12 +37,16 @@ bind S setw window-size smallest
 unbind space # don't change layout!!
 
 # copy-mode navigation
-bind-key v copy-mode # like vim
-bind-key -T copy-mode-vi  C-Left     send -X previous-word
-bind-key -T copy-mode-vi  C-Right    send -X next-word
+bind-key -T root          M-v     copy-mode # like vim
+bind-key -T copy-mode-vi  v       send -X begin-selection
+bind-key -T copy-mode-vi  C-Left  send -X previous-word
+bind-key -T copy-mode-vi  C-Right send -X next-word
 # alt-hl to move around
-bind-key -T copy-mode-vi  M-h   send -X previous-word
-bind-key -T copy-mode-vi  M-l   send -X next-word
+bind-key -T copy-mode-vi  M-h     send -X previous-word
+bind-key -T copy-mode-vi  M-l     send -X next-word
+# scroll up & down faster
+bind-key -T copy-mode-vi  M-k     send -N 3 -X cursor-up
+bind-key -T copy-mode-vi  M-j     send -N 3 -X cursor-down
 
 # copying — forward OSC 52 from apps to outer terminal, and terminal-features
 set -g set-clipboard on
@@ -56,17 +60,16 @@ set -g @plugin 'tmux-plugins/tmux-prefix-highlight'
 set -g @plugin 'tmux-plugins/tmux-resurrect'
 set -g @plugin 'tmux-plugins/tmux-continuum'
 set -g @continuum-restore 'on'
-set -g @plugin 'mrjones2014/smart-splits.nvim'
-set -g @plugin 'pwittchen/tmux-plugin-spotify'
+# set -g @plugin 'mrjones2014/smart-splits.nvim'
+set -g @plugin 'smart-splits-nvim/backend-tmux'
 set -g @plugin 'samoshkin/tmux-plugin-sysstat'
 set -g @plugin 'tmux-plugins/tmux-open' # open things from alacritty?
 
-# prefix highlight
-set -g status-left "#{prefix_highlight} #{spotify_playback}[#S] "
+# status bar
+set -g status-left-length 200
+set -g status-left "#{prefix_highlight} [#S] "
 set -g @prefix_highlight_show_copy_mode 'on'
 set -g @prefix_highlight_show_sync_mode 'on'
-
-# spotify
 set -g status-right-length 200
 set -g status-right "#{sysstat_cpu} | #{sysstat_mem} | %H:%M %d-%b"
 
@@ -80,7 +83,7 @@ set -g @smart-splits_resize_right_key 'M-C-l'
 run '~/.tmux/plugins/tpm/tpm'
 
 # override yank settings, this must go after "run tpm"
-unbind   -T copy-mode-vi  MouseDragEnd1Pane
+unbind   -T copy-mode-vi MouseDragEnd1Pane
 bind-key -T root         DoubleClick1Pane select-pane -t = \; if-shell -F "#{||:#{pane_in_mode},#{mouse_any_flag}}" { send-keys -M } { copy-mode -H ; send-keys -X select-word }
 bind-key -T root         TripleClick1Pane select-pane -t = \; if-shell -F "#{||:#{pane_in_mode},#{mouse_any_flag}}" { send-keys -M } { copy-mode -H ; send-keys -X select-line }
 bind-key -T copy-mode-vi DoubleClick1Pane select-pane \; send -X select-word
