@@ -59,13 +59,12 @@ vim.opt.smoothscroll = true
 vim.keymap.set('v', '<A-S-j>', ":m '>+1<CR>gv=gv")
 vim.keymap.set('v', '<A-S-k>', ":m '<-2<CR>gv=gv")
 -- move back & forth w/ alt keys
-vim.keymap.set({'n', 'v'}, '<A-h>', "b")
-vim.keymap.set({'n', 'v'}, '<A-l>', "w")
 vim.keymap.set({'n', 'v'}, '<A-S-h>', "B")
 vim.keymap.set({'n', 'v'}, '<A-S-l>', "W")
 vim.keymap.set('i', '<M-BS>', '<C-w>')  -- backspace word
 -- insert "double newline"
-vim.keymap.set('n', '<A-o>', "O<CR>")
+vim.keymap.set('n', '<A-o>', "o<CR>")
+vim.keymap.set('n', '<A-O>', "O<CR>")
 -- toggle word wrap
 vim.keymap.set("n", "<leader>w", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
 vim.opt.linebreak = true
@@ -74,9 +73,11 @@ vim.opt.linebreak = true
 -- Open splits
 vim.keymap.set("n", "<leader>sv", "<cmd>vsplit<cr>")  -- vertical
 vim.keymap.set("n", "<leader>sh", "<cmd>split<cr>")   -- horizontal
-vim.keymap.set("n", "<leader>sn", "<cmd>tabnew<cr>")
-vim.keymap.set("n", "<leader>sc", "<cmd>tabclose<cr>")
-vim.keymap.set("n", "<leader>sw", "<cmd>q<cr>")
+vim.keymap.set("n", "<leader>sc", "<cmd>tabnew<cr>")  -- newtab, tmux style
+vim.keymap.set("n", "<leader>sx", "<cmd>tabclose<cr>")
+vim.keymap.set("n", "<leader>sq", "<cmd>q<cr>")
+vim.keymap.set("n", "<leader>sw", "<cmd>w<cr>")
+vim.keymap.set("n", "<leader>sa", "<cmd>qa<cr>")
 
 if not vim.g.vscode then
   vim.g.clipboard = {
