@@ -29,9 +29,11 @@ set -s terminal-overrides  ',alacritty:Tc' # no 'a' -> resets overrides on each 
 set -as terminal-overrides ',xterm-256color:Tc'
 
 # creating new windows/panes
-bind c new-window -c "#{pane_current_path}"
-bind '"' split-window -c "#{pane_current_path}"
-bind % split-window -h -c "#{pane_current_path}"
+bind c   new-window      -c "#{pane_current_path}"
+bind '"' split-window    -c "#{pane_current_path}"
+bind %   split-window -h -c "#{pane_current_path}"
+bind h   split-window    -c "#{pane_current_path}"
+bind V   split-window -h -c "#{pane_current_path}"
 bind C-s setw synchronize-panes
 bind S setw window-size smallest
 unbind space # don't change layout!!
@@ -60,7 +62,6 @@ set -g @plugin 'tmux-plugins/tmux-prefix-highlight'
 set -g @plugin 'tmux-plugins/tmux-resurrect'
 set -g @plugin 'tmux-plugins/tmux-continuum'
 set -g @continuum-restore 'on'
-# set -g @plugin 'mrjones2014/smart-splits.nvim'
 set -g @plugin 'smart-splits-nvim/backend-tmux'
 set -g @plugin 'samoshkin/tmux-plugin-sysstat'
 set -g @plugin 'tmux-plugins/tmux-open' # open things from alacritty?
