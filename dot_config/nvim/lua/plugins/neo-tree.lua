@@ -25,8 +25,8 @@ return {
           event = "before_git_status",
           handler = function(args)
             for i, flag in ipairs(args.status_args or {}) do
-              if vim.startswith(flag, "--untracked-files=") then
-                args.status_args[i] = "--untracked-files=no"
+              if vim.startswith(flag, "--ignored-files=") then
+                args.status_args[i] = "--ignored-files=no"
               end
             end
           end,
