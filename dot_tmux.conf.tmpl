@@ -70,11 +70,15 @@ set -g @plugin 'tmux-plugins/tmux-open' # open things from alacritty?
 
 # status bar
 set -g status-left-length 200
-set -g status-left "#{prefix_highlight} [#S] "
+set -g @passthrough_highlight "#{?#{@pane-is-ssh},#[fg=colour231 bg=colour05] SSH #[default],}"
+set -g status-left "#{prefix_highlight}#{E:@passthrough_highlight} [#S] "
 set -g @prefix_highlight_show_copy_mode 'on'
 set -g @prefix_highlight_show_sync_mode 'on'
 set -g status-right-length 200
 set -g status-right "#{sysstat_cpu} | #{sysstat_mem} | %H:%M %d-%b"
+
+# F10 in an ssh pane: toggle sending C-hjkl to the remote (see ~/.tmux/scripts/mark-ssh-pane.sh)
+bind -n F10 if -F '#{@pane-is-ssh}' { if -F '#{@pane-is-vim}' { set -pu @pane-is-vim } { set -p @pane-is-vim 1 } ; refresh-client -S } { send-keys F10 }
 
 # pane resizing, smart-splits.nvim
 set -g @smart-splits_resize_left_key  'M-C-h'
