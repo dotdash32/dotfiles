@@ -24,19 +24,21 @@ set -g pane-base-index 1
 set -g renumber-windows on  # keep numbering sequential
 
 # True color support
-set -g default-terminal "tmux-256color"
-set -s terminal-overrides  ',alacritty:Tc' # no 'a' -> resets overrides on each source
+set -g  default-terminal   "tmux-256color"
+set -s  terminal-overrides ',alacritty:Tc' # no 'a' -> resets overrides on each source
 set -as terminal-overrides ',xterm-256color:Tc'
 
 # creating new windows/panes
-bind c   new-window      -c "#{pane_current_path}"
-bind '"' split-window    -c "#{pane_current_path}"
-bind %   split-window -h -c "#{pane_current_path}"
-bind h   split-window    -c "#{pane_current_path}"
-bind V   split-window -h -c "#{pane_current_path}"
+bind c   new-window   -c "#{pane_current_path}"
+# remap normal splitting cmds
+bind '"' split-window -c "#{pane_current_path}"
+bind %   split-window -c "#{pane_current_path}" -h
+# vim likes splitting cmds
+bind h   split-window -c "#{pane_current_path}"
+bind v   split-window -c "#{pane_current_path}" -h
 bind C-s setw synchronize-panes
-bind S setw window-size smallest
-unbind space # don't change layout!!
+bind S   setw window-size smallest
+unbind   space # don't change layout!!
 
 # copy-mode navigation
 bind-key -T root          M-v     copy-mode # like vim
