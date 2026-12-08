@@ -1,5 +1,6 @@
 vim.pack.add( {
   { src = "https://github.com/dirichy/vimoi.nvim", },
+  { src = "git@github-dotdash:dotdash32/chezmoi-status.nvim.git", }  -- private 
 })
 
 local vimoi_opts = {
