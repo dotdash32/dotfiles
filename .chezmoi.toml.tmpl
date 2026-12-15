@@ -9,6 +9,23 @@
     ]
 
 {{- $gh_email := promptStringOnce . "gh_email" "Email address for GitHub" -}}
+{{- $machines := list "laptop" "workstation" "device" -}}
+{{- $machine := promptChoiceOnce . "machine" "Machine type" $machines -}}
+{{- if not (has $machine $machines) -}}
+{{-   fail (printf "machine must be one of [%s], got %q" ($machines | join ", ") $machine) -}}
+{{- end -}}
+
+{{- /* profile: suggested default comes from the email domain */ -}}
+{{- $profiles := list "personal" "work-botco" "work-skydio" -}}
+{{- $email := lower $gh_email -}}
+{{- $profile_default := "personal" -}}
+{{- if hasSuffix "@bot.co" $email -}}{{- $profile_default = "work-botco" -}}
+{{- else if hasSuffix "@skydio.com" $email -}}{{- $profile_default = "work-skydio" -}}
+{{- end -}}
+{{- $profile := promptChoiceOnce . "profile" "Profile" $profiles $profile_default -}}
+{{- if not (has $profile $profiles) -}}
+{{-   fail (printf "profile must be one of [%s], got %q" ($profiles | join ", ") $profile) -}}
+{{- end -}}
 {{  $font_size := 10 }}
 {{ "" }}
 
@@ -16,4 +33,18 @@
 [data]
     gh_email = {{ $gh_email | quote }}
     font_size = {{ $font_size }}
+    machine = {{ $machine | quote }}
+    profile = {{ $profile | quote }}
+
+# one flag per machine type and profile; use these in templates, e.g.
+#   {{ "{{ if .is.workstation }}" }}  {{ "{{ if .is.work_botco }}" }}  {{ "{{ if .is.work }}" }}
+# (profile flags use _ since Go templates can't read .is.work-botco)
+[data.is]
+{{- range $machines }}
+    {{ . }} = {{ eq . $machine }}
+{{- end }}
+{{- range $profiles }}
+    {{ replace "-" "_" . }} = {{ eq . $profile }}
+{{- end }}
+    work = {{ hasPrefix "work-" $profile }}
 
