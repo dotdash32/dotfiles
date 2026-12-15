@@ -1,0 +1,33 @@
+#!/bin/sh
+# git log with each commit's revup Topic (read from anywhere in the message) in a column.
+to_main=0; revs=0
+for a in "$@"; do
+    shift
+    case $a in
+        -m|--to-main) to_main=1 ;;
+        -*) set -- "$@" "$a" ;;
+        *) revs=1; set -- "$@" "$a" ;;
+    esac
+done
+if [ $to_main = 1 ]; then
+    # revup's target: the Branches tag on HEAD, else main_branch in .revupconfig, else main.
+    target=$(git log -1 --format=%B HEAD | sed -n 's/^[Bb]ranches:[ \t]*\([^, \t]*\).*/\1/p' | tail -1)
+    [ -n "$target" ] || target=$(cat "$(git rev-parse --show-toplevel)/.revupconfig" ~/.revupconfig 2>/dev/null |
+        sed -n 's/^main_branch[ \t]*=[ \t]*//p' | head -1)
+    [ -n "$target" ] || target=main
+    [ $revs = 1 ] || set -- "$@" HEAD
+    set -- "$@" "^origin/$target"
+fi
+if [ -t 1 ]; then color=always; pager="${GIT_PAGER:-less -FRX}"; else color=never; pager=cat; fi
+git log --color=$color --format='%x1e%C(auto)%h%x1f%s%C(auto)%d%x1f%B' "$@" |
+awk -v color=$color 'BEGIN { RS = "\036"; FS = "\037"; w = 0 }
+NF >= 3 {
+    t = "-"; n = split($3, L, "\n")
+    for (i = 1; i <= n; i++) if (L[i] ~ /^Topic:/) { t = L[i]; sub(/^Topic:[ \t]*/, "", t); sub(/[ \t]+$/, "", t) }
+    c++; hash[c] = $1; subj[c] = $2; topic[c] = t
+    if (length(t) > w) w = length(t)
+}
+END {
+    b = (color == "always") ? "\033[34m" : ""; r = (color == "always") ? "\033[0m" : ""
+    for (i = 1; i <= c; i++) printf "%s %s%-*s%s %s\n", hash[i], b, w, topic[i], r, subj[i]
+}' | $pager
