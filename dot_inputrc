@@ -1,0 +1,53 @@
+# readline config (bash, python REPL, etc). Bash mirror of the word-motion
+# block at the bottom of ~/.zshrc.
+#
+# Having a ~/.inputrc stops readline from reading /etc/inputrc, so pull it in
+# first to keep the distro defaults (Home/End/Delete, Ctrl+arrows, ESC-arrow
+# forms, ...). /etc/inputrc already binds Ctrl+arrows and ESC ESC-[C/D in
+# emacs mode, so those aren't repeated here.
+$include /etc/inputrc
+
+$if mode=emacs
+# xterm-style Alt+arrows (other terminals)
+"\eF": forward-word
+"\eB": backward-word
+$endif
+
+$if mode=vi
+# /etc/inputrc's word bindings are emacs-only, so bind the vi keymaps here.
+# Bind both keymaps: insert for typing, command for after Esc.
+set keymap vi-insert
+"\e[1;3C": forward-word     # Alt+Right
+"\e[1;3D": backward-word    # Alt+Left
+"\e[1;5C": forward-word     # Ctrl+Right
+"\e[1;5D": backward-word    # Ctrl+Left
+"\eF": forward-word
+"\eB": backward-word
+"\eh": backward-word        # Alt+h
+"\el": forward-word         # Alt+l
+
+set keymap vi-command
+"\e[1;3C": forward-word
+"\e[1;3D": backward-word
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+"\eF": forward-word
+"\eB": backward-word
+"\eh": backward-word        # Alt+h
+"\el": forward-word         # Alt+l
+
+# leave the keymap at the default so later lines aren't affected
+set keymap emacs
+$endif
+
+# mode marker: letter plus ":". \1 and \2 mark the color codes as zero-width.
+# e emacs (blue), i insert (green), c command (purple). In vi modes the colon
+# is always purple.
+set show-mode-in-prompt on
+set emacs-mode-string \1\e[34m\2e:\1\e[0m\2
+set vi-ins-mode-string \1\e[32m\2i\1\e[35m\2:\1\e[0m\2
+set vi-cmd-mode-string \1\e[35m\2c\1\e[35m\2:\1\e[0m\2
+
+# don't ring the bell on tab-completes
+set bell-style none
+
