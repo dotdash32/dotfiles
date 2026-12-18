@@ -1,0 +1,30 @@
+#!/bin/sh
+# Resolve paths with realpath, print them, and copy the result.
+# Inside tmux the text is stored in the paste buffer and sent to the
+# system clipboard with OSC 52 on the client tty, same as
+# ~/.tmux/scripts/trim-copy.sh.
+
+set -eu
+
+if [ "$#" -eq 0 ]; then
+  echo "usage: cpath [realpath-options] path..." >&2
+  exit 2
+fi
+
+resolved=$(realpath "$@") || exit $?
+printf '%s\n' "$resolved"
+
+copy_osc52() {
+  b64=$(printf '%s' "$resolved" | base64 | tr -d '\n')
+  printf '\033]52;c;%s\a' "$b64" > "$1"
+}
+
+if [ -n "${TMUX:-}" ] && command -v tmux >/dev/null 2>&1; then
+  printf '%s' "$resolved" | tmux load-buffer -
+  copy_osc52 "$(tmux display-message -p '#{client_tty}')"
+elif [ -w /dev/tty ]; then
+  copy_osc52 /dev/tty
+else
+  echo "cpath: no clipboard destination" >&2
+  exit 1
+fi
